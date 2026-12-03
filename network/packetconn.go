@@ -218,7 +218,7 @@ func (pc *PacketConn) handleTraffic(from phony.Actor, tr *traffic) {
 				}
 			*/
 			pc.recvq.push(tr)
-			for pc.recvq.size > pc.core.config.peerMaxMessageSize {
+			for pc.recvq.size > pc.core.config.queueSize() {
 				pc.recvq.drop()
 			}
 		}
