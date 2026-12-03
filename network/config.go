@@ -13,6 +13,7 @@ type config struct {
 	peerKeepAliveDelay time.Duration
 	peerTimeout        time.Duration
 	peerMaxMessageSize uint64
+	peerQueueSize      uint64
 	bloomTransform     func(ed25519.PublicKey) ed25519.PublicKey
 	pathNotify         func(ed25519.PublicKey)
 	pathTimeout        time.Duration
@@ -65,6 +66,12 @@ func WithPeerMaxMessageSize(size uint64) Option {
 	}
 }
 
+func WithPeerQueueSize(size uint64) Option {
+	return func(c *config) {
+		c.peerQueueSize = size
+	}
+}
+
 func WithBloomTransform(xform func(key ed25519.PublicKey) ed25519.PublicKey) Option {
 	return func(c *config) {
 		c.bloomTransform = xform
@@ -87,4 +94,11 @@ func WithPathThrottle(duration time.Duration) Option {
 	return func(c *config) {
 		c.pathThrottle = duration
 	}
+}
+
+func (c *config) queueSize() uint64 {
+	if c.peerQueueSize == 0 {
+		return c.peerMaxMessageSize
+	}
+	return c.peerQueueSize
 }
