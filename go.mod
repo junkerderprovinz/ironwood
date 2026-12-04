@@ -1,4 +1,4 @@
-module github.com/Arceliar/ironwood
+module github.com/junkerderprovinz/ironwood
 
 go 1.26.0
 

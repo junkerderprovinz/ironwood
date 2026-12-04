@@ -3,7 +3,7 @@ package network
 import (
 	"crypto/ed25519"
 
-	"github.com/Arceliar/ironwood/types"
+	"github.com/junkerderprovinz/ironwood/types"
 )
 
 const (

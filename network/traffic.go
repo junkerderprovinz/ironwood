@@ -1,6 +1,6 @@
 package network
 
-import "github.com/Arceliar/ironwood/types"
+import "github.com/junkerderprovinz/ironwood/types"
 
 /***********
  * traffic *

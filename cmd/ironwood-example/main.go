@@ -9,10 +9,10 @@ import (
 	"os/signal"
 	"syscall"
 
-	iwc "github.com/Arceliar/ironwood/encrypted"
-	iwn "github.com/Arceliar/ironwood/network"
-	iws "github.com/Arceliar/ironwood/signed"
-	iwt "github.com/Arceliar/ironwood/types"
+	iwc "github.com/junkerderprovinz/ironwood/encrypted"
+	iwn "github.com/junkerderprovinz/ironwood/network"
+	iws "github.com/junkerderprovinz/ironwood/signed"
+	iwt "github.com/junkerderprovinz/ironwood/types"
 
 	"log"
 	"net/http"

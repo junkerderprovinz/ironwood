@@ -3,7 +3,7 @@ package network
 import (
 	"time"
 
-	"github.com/Arceliar/ironwood/types"
+	"github.com/junkerderprovinz/ironwood/types"
 )
 
 const pathfinderTrafficCache = true

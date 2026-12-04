@@ -11,7 +11,7 @@ import (
 
 	"github.com/Arceliar/phony"
 
-	"github.com/Arceliar/ironwood/types"
+	"github.com/junkerderprovinz/ironwood/types"
 )
 
 // TODO? copy relevant config info to structs here, to avoid needing to dereference pointers all the way back to the core

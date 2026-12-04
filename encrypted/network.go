@@ -3,7 +3,7 @@ package encrypted
 import (
 	"github.com/Arceliar/phony"
 
-	"github.com/Arceliar/ironwood/types"
+	"github.com/junkerderprovinz/ironwood/types"
 )
 
 const netBufferSize = 128 * 1024

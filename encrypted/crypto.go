@@ -9,8 +9,8 @@ import (
 
 	"golang.org/x/crypto/nacl/box"
 
-	"github.com/Arceliar/ironwood/encrypted/internal/e2c"
-	"github.com/Arceliar/ironwood/types"
+	"github.com/junkerderprovinz/ironwood/encrypted/internal/e2c"
+	"github.com/junkerderprovinz/ironwood/types"
 )
 
 /********

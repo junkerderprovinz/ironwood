@@ -1,5 +1,9 @@
 # Ironwood
 
+> This is the fork [ParleyPort](https://github.com/junkerderprovinz/parleyport) builds on, under its own module path `github.com/junkerderprovinz/ironwood` so that apps using ParleyPort need no `replace`. It differs from upstream only in changes that are offered upstream as well; once they are merged there, ParleyPort goes back to [Arceliar/ironwood](https://github.com/Arceliar/ironwood). The `main` branch follows upstream, `parleyport` is what ParleyPort uses.
+>
+> - `WithPeerQueueSize` sets how much may wait in a peer's queue apart from the largest message, so a large MTU no longer leaves room for only a packet or two.
+
 Ironwood is a routing library with a `net.PacketConn`-compatible interface using `ed25519.PublicKey`s as addresses. Basically, you use it when you want to communicate with some other nodes in a network, but you can't guarantee that you can directly connect to every node in that network. It was written to test improvements to / replace the routing logic in [Yggdrasil](https://github.com/yggdrasil-network/yggdrasil-go), but it may be useful for other network applications.
 
 Note: Ironwood is pre-alpha work-in-progress. There's no stable API, versioning, or expectation that any two commits will be compatible with each other. Also, it hasn't been audited by a security expert. While the author is unaware of any security vulnerabilities, it would be wise to think of this as an insecure proof-of-concept. Use it at your own risk.

@@ -4,8 +4,8 @@ import (
 	"crypto/ed25519"
 	"net"
 
-	"github.com/Arceliar/ironwood/network"
-	"github.com/Arceliar/ironwood/types"
+	"github.com/junkerderprovinz/ironwood/network"
+	"github.com/junkerderprovinz/ironwood/types"
 )
 
 type PacketConn struct {

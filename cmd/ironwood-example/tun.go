@@ -11,7 +11,7 @@ import (
 	"github.com/vishvananda/netlink"
 	"golang.zx2c4.com/wireguard/tun"
 
-	iwt "github.com/Arceliar/ironwood/types"
+	iwt "github.com/junkerderprovinz/ironwood/types"
 )
 
 func setupTun(ifname, address string) tun.Device {

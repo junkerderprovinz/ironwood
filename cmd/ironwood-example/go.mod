@@ -1,11 +1,11 @@
-module github.com/Arceliar/ironwood-example
+module github.com/junkerderprovinz/ironwood-example
 
 go 1.16
 
-replace github.com/Arceliar/ironwood => ../../
+replace github.com/junkerderprovinz/ironwood => ../../
 
 require (
-	github.com/Arceliar/ironwood v0.0.0-00010101000000-000000000000
+	github.com/junkerderprovinz/ironwood v0.0.0-00010101000000-000000000000
 	github.com/vishvananda/netlink v1.1.0
 	golang.org/x/net v0.9.0
 	golang.org/x/sys v0.7.0
