@@ -249,7 +249,8 @@ func (info *sessionInfo) _fixShared(recvNonce, sendNonce uint64) {
 
 func (info *sessionInfo) _resetTimer() {
 	if info.timer != nil {
-		info.timer.Stop()
+		info.timer.Reset(sessionTimeout)
+		return
 	}
 	info.timer = time.AfterFunc(sessionTimeout, func() {
 		info.mgr.Act(nil, func() {
