@@ -68,6 +68,7 @@ func (mgr *sessionManager) _sessionForInit(pub *edPub, init *sessionInit) (*sess
 			delete(mgr.buffers, *pub)
 			info.sendPub, info.sendPriv = buf.init.current, buf.currentPriv
 			info.nextPub, info.nextPriv = buf.init.next, buf.nextPriv
+			info.sentSeq = buf.init.seq
 			info._fixShared(0, 0)
 			// The caller is responsible for sending buf.data when ready
 		}
@@ -222,6 +223,7 @@ type sessionInfo struct {
 	nextSendNonce  uint64
 	nextRecvShared boxShared
 	nextRecvNonce  uint64
+	sentSeq        uint64 // highest seq of an init or ack we sent
 }
 
 func newSession(ed *edPub, current, next boxPub, seq uint64) *sessionInfo {
@@ -449,14 +451,31 @@ func (info *sessionInfo) doRecv(from phony.Actor, msg []byte) {
 	})
 }
 
-func (info *sessionInfo) _sendInit() {
+func (info *sessionInfo) _newInit() sessionInit {
 	init := newSessionInit(&info.sendPub, &info.nextPub, info.localKeySeq)
+	info.sentSeq = max(info.sentSeq, init.seq)
+	return init
+}
+
+// _newAck goes one second ahead when we already sent something this second,
+// since the remote side drops a seq it has seen and seq counts seconds.
+// Acks get no reply, so this stays within a second of the clock.
+func (info *sessionInfo) _newAck() sessionAck {
+	ack := sessionAck{newSessionInit(&info.sendPub, &info.nextPub, info.localKeySeq)}
+	if ack.seq <= info.sentSeq {
+		ack.seq++
+	}
+	info.sentSeq = max(info.sentSeq, ack.seq)
+	return ack
+}
+
+func (info *sessionInfo) _sendInit() {
+	init := info._newInit()
 	info.mgr.sendInit(&info.ed, &init)
 }
 
 func (info *sessionInfo) _sendAck() {
-	init := newSessionInit(&info.sendPub, &info.nextPub, info.localKeySeq)
-	ack := sessionAck{init}
+	ack := info._newAck()
 	info.mgr.sendAck(&info.ed, &ack)
 }
 
